@@ -1,0 +1,26 @@
+[package]
+name = "tn"
+version = "0.1.0"
+edition = "2021"
+description = "Test Node — 節點穩定度測試工具"
+
+[[bin]]
+name = "tn"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "socks", "json"] }
+serde = { version = "1", features = ["derive"] }
+serde_yaml = "0.9"
+tokio = { version = "1", features = ["full"] }
+chrono = "0.4"
+colored = "3"
+anyhow = "1"
+serde_json = "1"
+flate2 = "1"
+
+[profile.release]
+lto = true
+strip = true
+codegen-units = 1
